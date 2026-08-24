@@ -1,6 +1,9 @@
 name: Test Suite
 on: [push]
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: [ self-hosted, non-api ]
@@ -20,6 +23,13 @@ jobs:
           php-version: "8.1"
           coverage: xdebug
 
+      - name: Setup PMG proxy
+        uses: safedep/pmg@v1
+        with:
+          server-mode: true
+          api-key: ${{ secrets.PMG_PUBLIC_REPOS_TOKEN }}
+          tenant-id: ${{ secrets.PMG_TENANT_ID }}
+
       - name: Update dependencies in lock file
         run: composer update
 
@@ -35,3 +45,7 @@ jobs:
         with:
             files: build/clover.xml
             verbose: true
+
+      - name: Enforce PMG policy
+        if: always()
+        run: pmg proxy stop --fail-on-violation
