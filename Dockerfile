@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-FROM circleci/php:7.2-node
+FROM circleci/php:7.2-node@sha256:b68d6b11b8613a3f8b1ff3ebee56c12584c1ddf21b43eb3a6a854ad1b8616bf7
 
 COPY . /workspace
 WORKDIR /workspace
